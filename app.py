@@ -176,7 +176,7 @@ if uploaded_file is not None:
                 neighbors
             )
 
-            image_dir = load_dataset()
+            # image_dir = load_dataset()
 
         # 10. Önerilerin görselleştirilmesi
 
@@ -194,7 +194,7 @@ if uploaded_file is not None:
 
         recommendations = recommendations[:5]
 
-        cols = st.columns(5)
+                # Bulut ortamında geçici model testi
 
         for i, idx in enumerate(recommendations):
 
@@ -202,23 +202,14 @@ if uploaded_file is not None:
                 filenames[idx].replace("\\", "/")
             ).name
 
-            product_path = image_dir / filename
-
-            with cols[i]:
-
-                if product_path.exists():
-
-                    st.image(
-                        str(product_path),
-                        caption=f"Öneri {i+1}",
-                        width=150
-                    )
-
-                else:
-
-                    st.warning("Görsel bulunamadı.")
+            st.write(f"Öneri {i+1}: {filename}")
 
         if recommendations:
-            st.success("Benzer ürünler bulundu!")
+            st.success("Model başarıyla çalıştı!")
         else:
             st.info("Uygun ürün önerisi bulunamadı.")
+
+        st.info(
+            "Bulut test sürümü: Ürün görselleri "
+            "geçici olarak devre dışıdır."
+        )
