@@ -176,9 +176,9 @@ if uploaded_file is not None:
                 neighbors
             )
 
-            # image_dir = load_dataset()
+            image_dir = load_dataset()
 
-        # 10. Önerilerin görselleştirilmesi
+                # 10. Önerilerin görselleştirilmesi
 
         st.subheader("Size Önerilen Benzer Ürünler")
 
@@ -188,13 +188,12 @@ if uploaded_file is not None:
             distances[0],
             indices[0]
         ):
-
             if distance > 0.00001:
                 recommendations.append(idx)
 
         recommendations = recommendations[:5]
 
-                # Bulut ortamında geçici model testi
+        cols = st.columns(5)
 
         for i, idx in enumerate(recommendations):
 
@@ -202,14 +201,22 @@ if uploaded_file is not None:
                 filenames[idx].replace("\\", "/")
             ).name
 
-            st.write(f"Öneri {i+1}: {filename}")
+            product_path = image_dir / filename
+
+            with cols[i]:
+
+                if product_path.exists():
+
+                    st.image(
+                        str(product_path),
+                        caption=f"Öneri {i+1}",
+                        width=150
+                    )
+
+                else:
+                    st.warning("Görsel bulunamadı.")
 
         if recommendations:
-            st.success("Model başarıyla çalıştı!")
+            st.success("Benzer ürünler başarıyla bulundu!")
         else:
             st.info("Uygun ürün önerisi bulunamadı.")
-
-        st.info(
-            "Bulut test sürümü: Ürün görselleri "
-            "geçici olarak devre dışıdır."
-        )
